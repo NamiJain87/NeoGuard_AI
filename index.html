@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeoGuard AI – Clinical-grade neonatal sepsis early warning system powered by machine learning.">
+    <title>NeoGuard AI – Neonatal Sepsis Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient background glows -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <div class="app-container">
+
+        <!-- ═══════════ HEADER ═══════════ -->
+        <header class="app-header">
+            <div class="header-logo">
+                <span class="logo-serif">NeoGuard</span>
+                <span class="logo-sans">AI</span>
+            </div>
+            <div class="header-badge">
+                <span class="pulse-dot"></span>
+                CLINICAL SYSTEM ACTIVE
+            </div>
+        </header>
+
+        <!-- ═══════════ PROGRESS TRACKER ═══════════ -->
+        <div class="steps-tracker">
+            <div class="step-item active" id="step-dot-1">
+                <div class="step-num">1</div>
+                <div class="step-label">Overview</div>
+            </div>
+            <div class="step-line" id="step-line-1"></div>
+            <div class="step-item" id="step-dot-2">
+                <div class="step-num">2</div>
+                <div class="step-label">Registration</div>
+            </div>
+            <div class="step-line" id="step-line-2"></div>
+            <div class="step-item" id="step-dot-3">
+                <div class="step-num">3</div>
+                <div class="step-label">Vitals</div>
+            </div>
+            <div class="step-line" id="step-line-3"></div>
+            <div class="step-item" id="step-dot-4">
+                <div class="step-num">4</div>
+                <div class="step-label">Results</div>
+            </div>
+        </div>
+
+        <!-- ═══════════ PAGES ═══════════ -->
+        <main class="main-content">
+
+            <!-- ──────────────────────────────────────────
+                 PAGE 1 · WELCOME & INTRODUCTION
+            ────────────────────────────────────────── -->
+            <section id="page-1" class="page-section active">
+                <div class="glass-card welcome-card">
+                    <div class="card-glow"></div>
+
+                    <h1 class="serif-title">Early Warning Neonatal<br>Sepsis Detection</h1>
+                    <p class="luxury-subtitle">Decision Support System for Neonatal Intensive Care Unit (NICU) Clinicians</p>
+
+                    <!-- About block -->
+                    <div class="persona-section">
+                        <h3>About NeoGuard AI</h3>
+                        <p>NeoGuard AI is a medical-grade diagnostic assistant designed to identify early-onset sepsis markers in newborns. By combining prenatal risk factors, physical vitals, and laboratory blood panels through a calibrated Random Forest classifier, it helps clinical teams recognise silent deterioration <strong>hours before septic shock</strong> occurs.</p>
+                        <p style="margin-top:0.8rem;">Enter the neonate's registration details, followed by their current clinical vitals and lab results. The engine will instantly compute a probability score and provide evidence-based treatment recommendations.</p>
+                    </div>
+
+                    <!-- Feature cards -->
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>Diagnostic Engine</h3>
+                            <p>Pre-trained Random Forest model tuned for high Recall — minimising missed sepsis cases.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚖️</div>
+                            <h3>Physiological Bounds</h3>
+                            <p>Active safety checks on every input field prevent critical calculation errors.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🩺</div>
+                            <h3>Actionable Guidance</h3>
+                            <p>Clear risk tiers and evidence-based treatment protocols displayed immediately.</p>
+                        </div>
+                    </div>
+
+                    <div class="button-wrapper">
+                        <button class="btn btn-primary" onclick="goToPage(2)" id="btn-start">
+                            Begin Diagnostic Assessment
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section><!-- END page-1 -->
+
+
+            <!-- ──────────────────────────────────────────
+                 PAGE 2 · PATIENT REGISTRATION & PROFILE
+            ────────────────────────────────────────── -->
+            <section id="page-2" class="page-section">
+                <div class="glass-card">
+                    <h2 class="section-title">Patient Profile &amp; Registration</h2>
+                    <p class="section-subtitle">Enter administrative and historical details for the newborn patient.</p>
+
+                    <form id="demographic-form" novalidate>
+                        <div class="form-grid">
+
+                            <!-- Baby Name -->
+                            <div class="input-group">
+                                <label for="baby-name">Baby's Full Name <span class="req">*</span></label>
+                                <input type="text" id="baby-name" placeholder="e.g. Baby Boy Jane Doe" autocomplete="off">
+                                <span class="input-desc">Full name or medical placeholder</span>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="input-group">
+                                <label for="Gender">Gender of the Baby <span class="req">*</span></label>
+                                <select id="Gender">
+                                    <option value="1">Male</option>
+                                    <option value="0">Female</option>
+                                </select>
+                                <span class="input-desc">Determined biological sex</span>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="input-group">
+                                <label for="birth-date">Date of Birth <span class="req">*</span></label>
+                                <input type="date" id="birth-date">
+                                <span class="input-desc">Calendar birth date</span>
+                            </div>
+
+                            <!-- Time of Birth -->
+                            <div class="input-group">
+                                <label for="birth-time">Exact Time of Birth <span class="req">*</span></label>
+                                <input type="time" id="birth-time">
+                                <span class="input-desc">24-hour timestamp of delivery</span>
+                            </div>
+
+                            <!-- Gestational Age -->
+                            <div class="input-group">
+                                <label for="GestationalAge_wks">Gestational Age (weeks) <span class="req">*</span></label>
+                                <input type="number" id="GestationalAge_wks" min="20" max="45" step="0.1" value="38.0">
+                                <span class="input-desc">Clinical range: 20 – 45 weeks</span>
+                            </div>
+
+                            <!-- Birth Weight -->
+                            <div class="input-group">
+                                <label for="BirthWeight_kg">Birth Weight (kg) <span class="req">*</span></label>
+                                <input type="number" id="BirthWeight_kg" min="0.3" max="6.0" step="0.01" value="3.1">
+                                <span class="input-desc">Clinical range: 0.3 – 6.0 kg</span>
+                            </div>
+
+                            <!-- Delivery Mode -->
+                            <div class="input-group">
+                                <label for="DeliveryMode">Delivery Mode</label>
+                                <select id="DeliveryMode">
+                                    <option value="0">Vaginal Delivery</option>
+                                    <option value="1">Cesarean Section (C-Section)</option>
+                                </select>
+                                <span class="input-desc">Delivery methodology</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Hidden age field, auto-calculated from birth date/time -->
+                        <input type="hidden" id="Age_hrs" value="24">
+
+                        <!-- Page 2 Error Banner -->
+                        <div id="demo-error-banner" class="error-banner hidden" style="margin-bottom:1.5rem;">
+                            <span class="error-icon">⚠️</span>
+                            <span id="demo-error-message"></span>
+                        </div>
+
+                        <div class="button-wrapper row-buttons">
+                            <button type="button" class="btn btn-secondary" onclick="goToPage(1)">← Back</button>
+                            <button type="submit" class="btn btn-primary" id="btn-demo-next">
+                                Next: Clinical Vitals
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section><!-- END page-2 -->
+
+
+            <!-- ──────────────────────────────────────────
+                 PAGE 3 · CLINICAL VITALS & LAB PANELS
+            ────────────────────────────────────────── -->
+            <section id="page-3" class="page-section">
+                <div class="glass-card">
+                    <h2 class="section-title">Clinical Vitals &amp; Lab Panels</h2>
+                    <p class="section-subtitle">Enter precise vital signs and haematology results. All fields include physiological range validation.</p>
+
+                    <form id="vitals-form" novalidate>
+
+                        <!-- Vital Signs -->
+                        <h3 class="subsection-header">Vital Signs</h3>
+                        <div class="form-grid">
+
+                            <div class="input-group">
+                                <label for="Temp_C">Temperature (°C)</label>
+                                <input type="number" id="Temp_C" min="30" max="45" step="0.01" value="36.8">
+                                <span class="input-desc">Normal neonatal range: 36.5 – 37.5 °C</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="RespRate">Respiratory Rate (breaths/min)</label>
+                                <input type="number" id="RespRate" min="10" max="150" value="45">
+                                <span class="input-desc">Normal range: 30 – 60 breaths/min</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="O2Sat">SpO₂ – Oxygen Saturation (%)</label>
+                                <input type="number" id="O2Sat" min="50" max="100" step="0.1" value="98.0">
+                                <span class="input-desc">Target: ≥ 95% in neonates</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="HR">Heart Rate (bpm)</label>
+                                <input type="number" id="HR" min="50" max="250" value="140">
+                                <span class="input-desc">Normal neonatal range: 100 – 170 bpm</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Lab Panels & Risk Factors -->
+                        <h3 class="subsection-header">Lab Panels &amp; Risk Exposures</h3>
+                        <div class="form-grid">
+
+                            <div class="input-group">
+                                <label for="Glucose_mmol">Glucose (mmol/L)</label>
+                                <input type="number" id="Glucose_mmol" min="0.5" max="20" step="0.01" value="4.2">
+                                <span class="input-desc">Normal neonatal: 2.6 – 6.0 mmol/L</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="CRP_mgL">C-Reactive Protein (mg/L)</label>
+                                <input type="number" id="CRP_mgL" min="0.1" max="300" step="0.1" value="2.5">
+                                <span class="input-desc">Normal: &lt; 10 mg/L · Sepsis threshold: &gt; 10 mg/L</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="WBC_k_uL">White Blood Cell Count (×10³/µL)</label>
+                                <input type="number" id="WBC_k_uL" min="1.0" max="100" step="0.1" value="12.0">
+                                <span class="input-desc">Neonatal normal: 9 – 30 ×10³/µL</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Platelets_k_uL">Platelet Count (×10³/µL)</label>
+                                <input type="number" id="Platelets_k_uL" min="10" max="1000" value="280">
+                                <span class="input-desc">Normal: 150 – 400 ×10³/µL</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="MaternalFever">Maternal Fever During Labour?</label>
+                                <select id="MaternalFever">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes (Temp &gt; 38 °C)</option>
+                                </select>
+                                <span class="input-desc">Maternal hyperthermia is a major sepsis risk factor</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="PROM_18hrs">PROM &gt; 18 Hours?</label>
+                                <select id="PROM_18hrs">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                                <span class="input-desc">Premature Rupture of Membranes beyond 18 hrs</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Error Banner -->
+                        <div id="error-banner" class="error-banner hidden">
+                            <span class="error-icon">⚠️</span>
+                            <span id="error-message"></span>
+                        </div>
+
+                        <div class="button-wrapper row-buttons">
+                            <button type="button" class="btn btn-secondary" onclick="goToPage(2)">← Back</button>
+                            <button type="submit" class="btn btn-primary btn-gold" id="btn-submit">
+                                Run Sepsis Risk Assessment
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </section><!-- END page-3 -->
+
+
+            <!-- ──────────────────────────────────────────
+                 PAGE 4 · RESULTS & RISK ASSESSMENT
+            ────────────────────────────────────────── -->
+            <section id="page-4" class="page-section">
+                <div class="glass-card results-container">
+
+                    <h2 class="section-title centered">Sepsis Risk Assessment Results</h2>
+                    <p class="section-subtitle centered">
+                        Risk analysis for <strong id="res-baby-name">Baby Doe</strong>
+                    </p>
+
+                    <div class="results-grid">
+
+                        <!-- LEFT: Gauge + Spectrum -->
+                        <div class="results-visual">
+
+                            <!-- Circular Gauge -->
+                            <div class="gauge-outer">
+                                <svg class="gauge-svg" viewBox="0 0 200 200" aria-label="Sepsis risk gauge">
+                                    <circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+                                    <circle class="gauge-fill" id="gauge-fill" cx="100" cy="100" r="80"
+                                            stroke-dasharray="502" stroke-dashoffset="502"></circle>
+                                </svg>
+                                <div class="gauge-content">
+                                    <span class="risk-label">Sepsis Probability</span>
+                                    <span class="risk-number" id="res-risk-percentage">—</span>
+                                </div>
+                            </div>
+
+                            <!-- Risk badge -->
+                            <div class="risk-badge-wrapper">
+                                <span class="risk-badge" id="res-risk-badge">Awaiting Assessment</span>
+                            </div>
+
+                            <!-- Risk Spectrum Bar -->
+                            <div class="risk-spectrum-container">
+                                <span class="spectrum-header">Risk Rate Index Spectrum</span>
+                                <div class="risk-spectrum-track">
+                                    <div class="risk-spectrum-indicator" id="spectrum-indicator"></div>
+                                </div>
+                                <div class="risk-spectrum-labels">
+                                    <span class="lbl-low">Low (0–30)</span>
+                                    <span class="lbl-mod">Moderate (31–60)</span>
+                                    <span class="lbl-crit">Critical (61–100)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Recommendations + Timeline chart -->
+                        <div class="results-info">
+
+                            <h3 class="subsection-header">Clinical Recommendation</h3>
+                            <div class="recommendation-card" id="res-recommendation-box">
+                                <div class="rec-icon" id="res-rec-icon">🛡️</div>
+                                <div class="rec-text">
+                                    <h4 id="res-rec-title">Assessment Evaluation</h4>
+                                    <p id="res-rec-description">Results will appear here after assessment is run.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="subsection-header">Clinical Treatments Required — Timeline</h3>
+                            <div class="trend-chart-box">
+                                <svg class="sparkline-svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-label="Treatment pathway sparkline">
+                                    <!-- Grid lines -->
+                                    <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(197,168,128,0.12)"></line>
+                                    <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(197,168,128,0.12)"></line>
+                                    <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(197,168,128,0.12)"></line>
+                                    <!-- Filled area -->
+                                    <path class="sparkline-area" id="spark-area" d="M0 120 L0 100 L100 90 L200 95 L300 110 L400 120 Z"></path>
+                                    <!-- Line -->
+                                    <path class="sparkline-path" id="spark-path" d="M0 100 Q100 90,200 95 T300 110 T400 120"></path>
+                                    <!-- Dots -->
+                                    <circle class="sparkline-dot" id="spark-dot-start" cx="0" cy="100" r="4"></circle>
+                                    <circle class="sparkline-dot dot-end" id="spark-dot-end" cx="400" cy="120" r="5"></circle>
+                                </svg>
+                                <div class="chart-labels">
+                                    <span>Observation</span>
+                                    <span>Labs Review</span>
+                                    <span>Alert Team</span>
+                                    <span>Sepsis Protocol</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Critical Metrics Summary -->
+                    <div class="summary-table-section">
+                        <h3 class="subsection-header">Summarised Critical Parameters</h3>
+                        <div class="metrics-pill-grid">
+                            <div class="metric-pill">
+                                <span class="pill-name">Temperature</span>
+                                <span class="pill-val" id="pill-temp">—</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="pill-name">Heart Rate</span>
+                                <span class="pill-val" id="pill-hr">—</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="pill-name">SpO₂</span>
+                                <span class="pill-val" id="pill-spo2">—</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="pill-name">Resp. Rate</span>
+                                <span class="pill-val" id="pill-resp">—</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="pill-name">CRP</span>
+                                <span class="pill-val" id="pill-crp">—</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="pill-name">WBC Count</span>
+                                <span class="pill-val" id="pill-wbc">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-wrapper row-buttons centered">
+                        <button class="btn btn-secondary" onclick="resetForm()" id="btn-reset">← Evaluate Another Patient</button>
+                    </div>
+
+                </div>
+            </section><!-- END page-4 -->
+
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 NeoGuard Medical Systems &nbsp;·&nbsp; Powered by Machine Learning &nbsp;·&nbsp; For clinical decision support only — not a substitute for physician judgement.</p>
+        </footer>
+
+    </div><!-- END app-container -->
+
+    <script src="app.js"></script>
+</body>
+</html>

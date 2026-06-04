@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dataset & training artifacts (large files, not needed for deployment)
+Dataset/
+eda_plots/
+models_neonatal/
+processed/
+processed_neonatal/
+results_neonatal/
+
+# Training scripts (not needed for deployment)
+analyze_dataset.py
+check_saved_model.py
+eda.py
+generate_neonatal_dataset.py
+preprocess.py
+train.py
+train_models.py
+train_neonatal.py
+understand_dataset.py
+predict_live.py
+
+# Old server (replaced by wsgi_app.py)
+server.py
+
+# Background image (removed from UI)
+champagne_silk_bg.png
+neonate_clinical_graphic.png
